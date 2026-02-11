@@ -1,0 +1,542 @@
+/* SATYAM GAMING ZONE - Cinematic HUD Styles */
+
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  font-family: 'Courier New', monospace;
+  color: #00ff00;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hud.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ============ LAYOUTS ============ */
+
+.leftPanel {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 300px;
+}
+
+.rightPanel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 350px;
+}
+
+.bottomPanel {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 30px;
+  align-items: flex-end;
+  background: rgba(0, 20, 0, 0.7);
+  padding: 15px 20px;
+  border: 2px solid #00ff00;
+  border-radius: 5px;
+  backdrop-filter: blur(10px);
+}
+
+/* ============ SPEEDOMETER ============ */
+
+.speedometer {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 255, 0, 0.1), rgba(0, 0, 0, 0.8));
+  border: 3px solid #00ff00;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.5), inset 0 0 20px rgba(0, 255, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.speedometerBg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: transparent;
+}
+
+.gauge {
+  fill: transparent;
+  stroke: #001100;
+  stroke-width: 2;
+}
+
+.needle {
+  position: absolute;
+  width: 3px;
+  height: 90px;
+  background: linear-gradient(to top, #ff0000, #ffff00);
+  transform-origin: bottom center;
+  top: 50%;
+  left: 50%;
+  margin-left: -1.5px;
+  margin-top: -90px;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+.speedDisplay {
+  position: absolute;
+  bottom: 15px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffff00;
+  text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+}
+
+/* ============ RPM GAUGE ============ */
+
+.rpmGauge {
+  background: rgba(0, 20, 0, 0.7);
+  border: 2px solid #00ff00;
+  padding: 12px 15px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.rpmLabel {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #ffff00;
+  text-shadow: 0 0 5px rgba(255, 255, 0, 0.6);
+}
+
+.rpmBar {
+  width: 100%;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #00ff00;
+  margin-bottom: 5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.rpmBar.redline .rpmFill {
+  animation: redlineFlash 0.1s infinite;
+}
+
+.rpmFill {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff00, #ffff00, #ff6600);
+  transition: width 0.1s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.7);
+}
+
+@keyframes redlineFlash {
+  0%, 100% {
+    background: #ff0000;
+  }
+  50% {
+    background: #aa0000;
+  }
+}
+
+.rpmValue {
+  font-weight: bold;
+  color: #00ff00;
+}
+
+/* ============ FUEL GAUGE ============ */
+
+.fuelGauge {
+  background: rgba(0, 20, 0, 0.7);
+  border: 2px solid #00ff00;
+  padding: 12px 15px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.fuelLabel {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #ffff00;
+}
+
+.fuelBar {
+  width: 100%;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #00ff00;
+  margin-bottom: 5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.fuelBar.warning {
+  border-color: #ff6600;
+}
+
+.fuelFill {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff00, #ffff00);
+  transition: width 0.1s ease;
+}
+
+.fuelBar.warning .fuelFill {
+  background: #ff0000;
+  animation: fuelWarning 0.5s infinite;
+}
+
+@keyframes fuelWarning {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.fuelValue {
+  font-weight: bold;
+  color: #00ff00;
+}
+
+/* ============ VEHICLE INFO ============ */
+
+.vehicleInfo {
+  background: rgba(0, 20, 0, 0.7);
+  border: 2px solid #00ff00;
+  padding: 12px 15px;
+  border-radius: 3px;
+  font-size: 12px;
+  min-width: 200px;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.infoRow span {
+  color: #00ff00;
+}
+
+.infoRow strong {
+  color: #ffff00;
+  text-shadow: 0 0 5px rgba(255, 255, 0, 0.6);
+}
+
+.coins {
+  font-size: 14px !important;
+}
+
+/* ============ DAMAGE INDICATORS ============ */
+
+.damageIndicators {
+  background: rgba(0, 20, 0, 0.7);
+  border: 2px solid #00ff00;
+  padding: 12px 15px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.damageIndicators h3 {
+  margin: 0 0 10px 0;
+  color: #ff6600;
+  font-size: 12px;
+  text-shadow: 0 0 5px rgba(255, 102, 0, 0.5);
+}
+
+.indicator {
+  margin-bottom: 8px;
+}
+
+.indicator span {
+  display: block;
+  margin-bottom: 3px;
+  color: #00ff00;
+  font-size: 10px;
+}
+
+.damageBar {
+  width: 100%;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid #00ff00;
+  overflow: hidden;
+}
+
+.damageFill {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff00, #ffff00, #ff6600);
+  transition: width 0.1s ease;
+}
+
+.damageFill.warning {
+  background: #ff0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+/* ============ TUNING PANEL ============ */
+
+.tuningToggle {
+  background: rgba(0, 40, 0, 0.8);
+  border: 2px solid #00ff00;
+  color: #00ff00;
+  padding: 10px 15px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+  pointer-events: all;
+}
+
+.tuningToggle:hover {
+  background: rgba(0, 60, 0, 0.9);
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
+}
+
+.tuningPanel {
+  position: fixed;
+  bottom: 100px;
+  left: 20px;
+  background: rgba(0, 20, 0, 0.95);
+  border: 2px solid #00ff00;
+  border-radius: 5px;
+  padding: 20px;
+  max-width: 400px;
+  max-height: 500px;
+  overflow-y: auto;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.4);
+  pointer-events: all;
+  font-size: 12px;
+}
+
+.tuningHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #00ff00;
+  padding-bottom: 10px;
+}
+
+.tuningHeader h3 {
+  margin: 0;
+  color: #ffff00;
+  text-shadow: 0 0 5px rgba(255, 255, 0, 0.6);
+}
+
+.tuningHeader button {
+  background: none;
+  border: none;
+  color: #00ff00;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tuningSection {
+  margin-bottom: 15px;
+}
+
+.tuningSection label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #00ff00;
+}
+
+.tuningSection input {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #00ff00;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  accent-color: #00ff00;
+}
+
+.tuningHint {
+  margin: 5px 0 0 0;
+  font-size: 10px;
+  color: #888;
+  font-style: italic;
+}
+
+.vehicleStats {
+  border-top: 1px solid #00ff00;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.vehicleStats h4 {
+  margin: 0 0 10px 0;
+  color: #ffff00;
+  font-size: 11px;
+}
+
+.statRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  gap: 10px;
+}
+
+.statRow span {
+  min-width: 100px;
+  color: #00ff00;
+  font-size: 10px;
+}
+
+.statBar {
+  flex: 1;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #00ff00;
+  overflow: hidden;
+}
+
+.statBar div {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff00, #ffff00);
+  transition: width 0.1s ease;
+}
+
+/* ============ CONTROLS ============ */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 10px;
+}
+
+.controlHint {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  color: #00ff00;
+}
+
+.controlHint kbd {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #00ff00;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+}
+
+/* ============ TIRE TEMPERATURE ============ */
+
+.tireTemp {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  background: rgba(0, 20, 0, 0.7);
+  border: 2px solid #00ff00;
+  padding: 10px 15px;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #00ff00;
+}
+
+.tireTemp .warning {
+  color: #ff0000;
+  margin-left: 5px;
+  animation: pulse 0.5s infinite;
+}
+
+/* ============ SLIP INDICATOR ============ */
+
+.slipIndicator {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  background: rgba(0, 20, 0, 0.7);
+  border: 2px solid #00ff00;
+  padding: 10px 15px;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #00ff00;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.slipIndicator .drifting {
+  color: #ff6600;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 102, 0, 0.8);
+  animation: pulse 0.3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 1024px) {
+  .bottomPanel {
+    flex-direction: column;
+    align-items: flex-start;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+  }
+  
+  .tuningPanel {
+    bottom: auto;
+    right: 10px;
+    left: auto;
+    max-width: 350px;
+  }
+}
+
+/* ============ SCROLLBAR STYLING ============ */
+
+.tuningPanel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tuningPanel::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.tuningPanel::-webkit-scrollbar-thumb {
+  background: #00ff00;
+  border-radius: 4px;
+}
+
+.tuningPanel::-webkit-scrollbar-thumb:hover {
+  background: #ffff00;
+}

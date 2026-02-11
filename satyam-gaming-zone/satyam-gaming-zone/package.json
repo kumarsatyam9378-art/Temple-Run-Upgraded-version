@@ -1,0 +1,35 @@
+{
+  "name": "satyam-gaming-zone",
+  "version": "1.0.0",
+  "description": "Next-gen Hill Climb Racing evolution with beast-mode physics and cinematic visuals",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "next": "^14.0.0",
+    "three": "^r160",
+    "@react-three/fiber": "^8.15.0",
+    "@react-three/drei": "^9.88.0",
+    "cannon-es": "^0.20.0",
+    "zustand": "^4.4.0",
+    "gsap": "^3.12.0",
+    "simplex-noise": "^4.0.0",
+    "typescript": "^5.3.0",
+    "@types/three": "^r160",
+    "@types/react": "^18.2.0",
+    "@types/node": "^20.0.0"
+  },
+  "devDependencies": {
+    "@types/cannon-es": "^0.20.0",
+    "tailwindcss": "^3.3.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0"
+  }
+}
